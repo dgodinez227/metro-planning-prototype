@@ -1,4 +1,4 @@
-# metro-planning-prototype
+# Metro Planning
 ICS 377 Group 3
 Our trip planner app prototype for the Twin Cities. Goal, make it easier to find a stop, compare trip options, and understand where to board, transfer, and get off.
 
