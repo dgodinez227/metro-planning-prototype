@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Twin Cities trip planning prototype for ICS 377.">
+  <title>Metro Transit Trip Planner | ICS 377 Prototype</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="phone">
+    <header class="brand">Metro Transit</header>
+    <main id="main" class="content">
+      <section id="planner" aria-labelledby="planner-title">
+        <h1 id="planner-title" tabindex="-1">Where to? Plan a trip</h1>
+        <form id="trip-form" novalidate>
+          <div class="place-field">
+            <label for="from">From</label>
+            <input id="from" placeholder="Type a street or stop" autocomplete="off" role="combobox"
+              aria-autocomplete="list" aria-controls="from-options" aria-expanded="false">
+            <ul id="from-options" class="suggestions" role="listbox" aria-label="Starting point suggestions" hidden></ul>
+            <div id="from-street" class="boarding-picker" hidden>
+              <label for="from-stop">Boarding stop near this street</label>
+              <select id="from-stop"></select>
+              <p id="from-help" class="muted"></p>
+            </div>
+            <p id="from-error" class="error field-error" role="alert" hidden></p>
+          </div>
+          <div class="place-field">
+            <label for="to">To</label>
+            <input id="to" placeholder="Type a street or stop" autocomplete="off" role="combobox"
+              aria-autocomplete="list" aria-controls="to-options" aria-expanded="false">
+            <ul id="to-options" class="suggestions" role="listbox" aria-label="Destination suggestions" hidden></ul>
+            <div id="to-street" class="boarding-picker" hidden>
+              <label for="to-stop">Exit stop near this street</label>
+              <select id="to-stop"></select>
+              <p id="to-help" class="muted"></p>
+            </div>
+            <p id="to-error" class="error field-error" role="alert" hidden></p>
+          </div>
+          <fieldset class="modes">
+            <legend class="sr-only">Trip timing</legend>
+            <label><input type="radio" name="mode" value="now" checked><span>Leave now</span></label>
+            <label><input type="radio" name="mode" value="leave"><span>Leave at</span></label>
+            <label><input type="radio" name="mode" value="arrive"><span>Arrive by</span></label>
+          </fieldset>
+          <div id="when" class="when" hidden>
+            <label for="trip-time" id="time-label">Departure time</label>
+            <input type="time" id="trip-time" value="17:00">
+          </div>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button class="primary" id="submit-trip" type="submit">Plan my trip</button>
+          <p class="sign-in muted">No sign-in needed</p>
+        </form>
+
+        <section class="saved" aria-labelledby="saved-title">
+          <h2 id="saved-title">★ Saved places</h2>
+          <ul id="saved-places"></ul>
+          <button class="text-button" id="save-place" type="button" hidden></button>
+          <p class="sr-only" id="save-status" role="status"></p>
+        </section>
+        <p id="data-status" class="scope muted" role="status">Loading streets and schedules…</p>
+        <noscript><p class="scope error">Download this HTML file and open it in Chrome or Edge to use the planner.</p></noscript>
+      </section>
+
+      <section id="results" aria-labelledby="results-title" hidden>
+        <div class="screen-header">
+          <button class="back" data-screen="planner" type="button" aria-label="Back to planner">←</button>
+          <h1 id="results-title" tabindex="-1">Trip options</h1>
+        </div>
+        <div class="screen-body">
+          <p id="trip-summary" class="trip-summary"></p>
+          <div id="trip-options" class="option-list"></div>
+          <details class="status-help">
+            <summary>What do LIVE and SCHEDULED mean?</summary>
+            <p>Live times use vehicle tracking. Scheduled times come from the published timetable and may change. This prototype uses scheduled times.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="trip-details" aria-labelledby="details-title" hidden>
+        <div class="screen-header">
+          <button class="back" data-screen="results" type="button" aria-label="Back to trip options">←</button>
+          <h1 id="details-title" tabindex="-1">Trip details</h1>
+        </div>
+        <div class="screen-body">
+          <p id="detail-times" class="detail-times"></p>
+          <p id="detail-meta" class="muted detail-meta"></p>
+          <ol id="steps" class="timeline"></ol>
+          <p id="detail-note" class="scope muted" hidden></p>
+        </div>
+      </section>
+
+      <section id="tickets" class="tickets" aria-labelledby="tickets-title" hidden>
+        <h1 id="tickets-title" tabindex="-1">Tickets</h1>
+        <p>No tickets</p>
+        <button class="ticket-card" type="button" disabled>Buy a ticket<span>Sign in to buy (coming soon)</span></button>
+        <button class="ticket-card" type="button" disabled>Have a Go-To Card?<span>Tap to look up (coming soon)</span></button>
+        <button class="ticket-card" data-screen="planner" type="button">Plan a Trip</button>
+      </section>
+    </main>
+    <nav class="tabs" aria-label="Main navigation">
+      <button id="plan-tab" data-screen="planner" aria-current="page" type="button">Plan</button>
+      <button id="tickets-tab" data-screen="tickets" type="button">Tickets</button>
+    </nav>
+  </div>
+</body>
+</html>
